@@ -1,0 +1,23 @@
+﻿<Window x:Class="DentalClinic.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Стоматологическая клиника" Height="720" Width="1150"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="Файл">
+                <MenuItem Header="Выход" Click="Exit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Разделы">
+                <MenuItem Header="Пациенты" Click="Patients_Click"/>
+                <MenuItem Header="Врачи" Click="Doctors_Click"/>
+                <MenuItem Header="Услуги" Click="Services_Click"/>
+                <MenuItem Header="Медкарты" Click="MedCards_Click"/>
+                <MenuItem Header="Записи на приём" Click="Appointments_Click"/>
+                <MenuItem Header="Расписание" Click="Schedule_Click"/>
+                <MenuItem Header="Расчёт стоимости" Click="Cost_Click"/>
+            </MenuItem>
+        </Menu>
+        <ContentControl x:Name="MainContent"/>
+    </DockPanel>
+</Window>
