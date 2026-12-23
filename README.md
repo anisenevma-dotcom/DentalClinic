@@ -26,29 +26,4 @@
 2. **Build → Rebuild Solution** (Ctrl+Shift+B).
 3. **Debug → Start Without Debugging** (Ctrl+F5).
 
-Структура проекта
-DentalClinic/
-├── DentalClinic.sln # Решение
-├── DentalClinic/ # Основной проект
-│ ├── Models/
-│ │ └── Models.cs # Сущности: Patient, Doctor, Service, MedicalCard, Appointment, Schedule
-│ ├── Data/
-│ │ └── ClinicContext.cs # DbContext + DbSeeder (демо-данные)
-│ ├── Controls/
-│ │ ├── ToothFormula.xaml # Компонент зубной формулы
-│ │ └── ToothFormula.xaml.cs
-│ ├── Views/
-│ │ ├── PatientsPage.xaml(.cs)
-│ │ ├── DoctorsPage.xaml(.cs)
-│ │ ├── ServicesPage.xaml(.cs)
-│ │ ├── MedicalCardsPage.xaml(.cs)
-│ │ ├── AppointmentsPage.xaml(.cs)
-│ │ ├── SchedulePage.xaml(.cs)
-│ │ └── CostPage.xaml(.cs)
-│ ├── App.xaml(.cs) # Точка входа, сид БД
-│ ├── MainWindow.xaml(.cs) # Главное окно с меню
-│ └── DentalClinic.csproj
-└── DentalClinic.Tests/ # Тестовый проект (xUnit)
-├── BasketItemTests.cs
-├── ToothFormulaTests.cs
-└── ClinicContextTests.cs
+
