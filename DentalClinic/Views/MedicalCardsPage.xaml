@@ -1,0 +1,33 @@
+﻿<UserControl x:Class="DentalClinic.Views.MedicalCardsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="clr-namespace:DentalClinic.Controls">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0">
+            <TextBlock DockPanel.Dock="Top" Text="Пациенты"
+                       FontWeight="Bold" Margin="0,0,0,5"/>
+            <ListBox x:Name="PatientList" DisplayMemberPath="FullName"
+                     SelectionChanged="PatientList_SelectionChanged"/>
+        </DockPanel>
+
+        <DockPanel Grid.Column="1" Margin="15,0,0,0">
+            <StackPanel DockPanel.Dock="Top">
+                <TextBlock x:Name="TitleText" Text="Выберите пациента"
+                           FontSize="16" FontWeight="Bold"/>
+                <TextBlock Text="Жалобы:" Margin="0,10,0,0"/>
+                <TextBox x:Name="ComplaintsBox" Height="60"
+                         TextWrapping="Wrap" AcceptsReturn="True"/>
+                <Button Content="Сохранить медкарту" Click="Save_Click"
+                        HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                <TextBlock Text="Зубная формула (клик по зубу — смена состояния):"
+                           Margin="0,10,0,5" FontWeight="SemiBold"/>
+            </StackPanel>
+            <ctrl:ToothFormula x:Name="ToothFormula" VerticalAlignment="Top"/>
+        </DockPanel>
+    </Grid>
+</UserControl>
