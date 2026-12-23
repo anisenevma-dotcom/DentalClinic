@@ -1,0 +1,38 @@
+﻿<UserControl x:Class="DentalClinic.Views.AppointmentPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Запись на приём" FontWeight="Bold" FontSize="14"/>
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,8">
+                <TextBlock Text="Пациент:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="PatientCombo" DisplayMemberPath="FullName"
+                          Width="200" Margin="5,0,10,0"/>
+                <TextBlock Text="Врач:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="DoctorCombo" DisplayMemberPath="FullName"
+                          Width="200" Margin="5,0,10,0"/>
+                <TextBlock Text="Дата:" VerticalAlignment="Center"/>
+                <DatePicker x:Name="DatePicker" Margin="5,0,10,0"/>
+                <TextBlock Text="Время:" VerticalAlignment="Center"/>
+                <ComboBox x:Name="TimeCombo" Width="80" Margin="5,0,10,0"/>
+                <Button Content="Добавить" Click="Add_Click"/>
+                <Button Content="Удалить" Click="Delete_Click"/>
+                <Button Content="Обновить" Click="Refresh_Click"/>
+            </StackPanel>
+        </StackPanel>
+
+        <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дата/время"
+                                    Binding="{Binding DateTime, StringFormat=dd.MM.yyyy HH:mm}"
+                                    Width="180"/>
+                <DataGridTextColumn Header="Пациент"
+                                    Binding="{Binding Patient.FullName}" Width="*"/>
+                <DataGridTextColumn Header="Врач"
+                                    Binding="{Binding Doctor.FullName}" Width="*"/>
+                <DataGridTextColumn Header="Статус"
+                                    Binding="{Binding Status}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

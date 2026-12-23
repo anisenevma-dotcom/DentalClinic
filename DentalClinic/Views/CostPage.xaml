@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="DentalClinic.Views.CostPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0">
+            <TextBlock DockPanel.Dock="Top" Text="Все услуги" FontWeight="Bold"/>
+            <ListBox x:Name="ServiceList" DisplayMemberPath="Name"
+                     MouseDoubleClick="ServiceList_MouseDoubleClick"/>
+        </DockPanel>
+
+        <DockPanel Grid.Column="1" Margin="15,0,0,0">
+            <TextBlock DockPanel.Dock="Top" Text="Смета лечения" FontWeight="Bold"/>
+            <StackPanel DockPanel.Dock="Bottom">
+                <Button Content="Очистить" Click="Clear_Click" HorizontalAlignment="Left"/>
+                <TextBlock x:Name="TotalText" Text="Итого: 0 ₽"
+                           FontSize="20" FontWeight="Bold" Margin="0,10,0,0"/>
+            </StackPanel>
+            <DataGrid x:Name="BasketGrid" AutoGenerateColumns="False"
+                      CanUserAddRows="False" Margin="0,5,0,5">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Услуга"
+                                        Binding="{Binding Service.Name}" Width="*"/>
+                    <DataGridTextColumn Header="Цена"
+                                        Binding="{Binding Service.Price, StringFormat=N2}"
+                                        Width="120"/>
+                    <DataGridTextColumn Header="Кол-во"
+                                        Binding="{Binding Quantity}" Width="80"/>
+                    <DataGridTextColumn Header="Сумма"
+                                        Binding="{Binding Sum, StringFormat=N2}"
+                                        Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

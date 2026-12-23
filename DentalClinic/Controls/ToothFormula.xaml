@@ -1,0 +1,23 @@
+﻿<UserControl x:Class="DentalClinic.Controls.ToothFormula"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border BorderBrush="#CCC" BorderThickness="1" Padding="10" Background="#FAFAFA">
+        <StackPanel>
+            <Canvas x:Name="ToothCanvas" Height="140" Width="960"/>
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <Border Background="White" Width="18" Height="18"
+                        BorderBrush="Black" BorderThickness="1"/>
+                <TextBlock Text=" Здоровый" Margin="5,0,15,0"/>
+                <Border Background="Yellow" Width="18" Height="18"
+                        BorderBrush="Black" BorderThickness="1"/>
+                <TextBlock Text=" Кариес" Margin="5,0,15,0"/>
+                <Border Background="LightGreen" Width="18" Height="18"
+                        BorderBrush="Black" BorderThickness="1"/>
+                <TextBlock Text=" Пролечен" Margin="5,0,15,0"/>
+                <Border Background="Gray" Width="18" Height="18"
+                        BorderBrush="Black" BorderThickness="1"/>
+                <TextBlock Text=" Отсутствует" Margin="5,0,0,0"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
