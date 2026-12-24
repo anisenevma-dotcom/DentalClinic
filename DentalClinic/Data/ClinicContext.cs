@@ -15,16 +15,16 @@ public class ClinicContext : DbContext
     public DbSet<Appointment> Appointments => Set<Appointment>();
     public DbSet<Schedule> Schedules => Set<Schedule>();
 
-    /// <summary>Конструктор по умолчанию — файл clinic.db в рабочем каталоге.</summary>
+    
     public ClinicContext() : this("Data Source=clinic.db") { }
 
-    /// <summary>Конструктор со строкой подключения.</summary>
+   
     public ClinicContext(string connectionString)
     {
         _connectionString = connectionString;
     }
 
-    /// <summary>Конструктор для тестов — готовые DbContextOptions (in-memory SQLite).</summary>
+ 
     public ClinicContext(DbContextOptions<ClinicContext> options) : base(options)
     {
         _useExternalOptions = true;
